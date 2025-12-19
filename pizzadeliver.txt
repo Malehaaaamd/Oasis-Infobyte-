@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pizza Delivery App</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111827;
+    color: #fff;
+}
+
+header {
+    background: #16a34a;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    padding: 20px;
+}
+
+.menu, .cart {
+    background: #1f2933;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.pizza {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+button {
+    background: #22c55e;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.total {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.checkout {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background: #22c55e;
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>?? Pizza Delivery Application</h1>
+    <p>Fast • Fresh • Delicious</p>
+</header>
+
+<div class="container">
+
+    <!-- MENU -->
+    <div class="menu">
+        <h2>Menu</h2>
+
+        <div class="pizza">
+            <span>Margherita</span>
+            <span>?200 <button onclick="addToCart('Margherita',200)">Add</button></span>
+        </div>
+
+        <div class="pizza">
+            <span>Farmhouse</span>
+            <span>?250 <button onclick="addToCart('Farmhouse',250)">Add</button></span>
+        </div>
+
+        <div class="pizza">
+            <span>Peppy Paneer</span>
+            <span>?300 <button onclick="addToCart('Peppy Paneer',300)">Add</button></span>
+        </div>
+
+        <div class="pizza">
+            <span>Chicken Dominator</span>
+            <span>?350 <button onclick="addToCart('Chicken Dominator',350)">Add</button></span>
+        </div>
+    </div>
+
+    <!-- CART -->
+    <div class="cart">
+        <h2>Cart</h2>
+        <div id="cartItems"></div>
+        <div class="total">Total: ?<span id="total">0</span></div>
+        <button class="checkout" onclick="checkout()">Place Order</button>
+    </div>
+
+</div>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    total += price;
+    renderCart();
+}
+
+function renderCart() {
+    const cartDiv = document.getElementById("cartItems");
+    cartDiv.innerHTML = "";
+
+    cart.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `<span>${item.name}</span><span>?${item.price}</span>`;
+        cartDiv.appendChild(div);
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        alert("Cart is empty!");
+        return;
+    }
+
+    alert("Order placed successfully! ??\nTotal Amount: ?" + total);
+    cart = [];
+    total = 0;
+    renderCart();
+}
+</script>
+
+</body>
+</html>
